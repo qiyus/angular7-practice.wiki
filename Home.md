@@ -1,6 +1,6 @@
 #### 依赖注入
 ##### 创建可注入的服务类
-`ng generate service heros/hero`
+> ng generate service heros/hero
 
 @Injectable() 是每个 Angular 服务定义中的基本要素。
 ##### 配置注入器

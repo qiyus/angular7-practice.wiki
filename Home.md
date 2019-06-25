@@ -1,10 +1,37 @@
-#### 依赖注入
-##### 创建可注入的服务类
+# NgModules
+## 启动过程
+NgModule 用于描述应用的各个部分如何组织在一起。 每个应用有至少一个 Angular 模块，根模块就是你用来启动此应用的模块。 按照惯例，它通常命名为 AppModule。
+`
+/* JavaScript imports */
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+
+import { AppComponent } from './app.component';
+
+/* the AppModule class with the @NgModule decorator */
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    FormsModule,
+    HttpClientModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+`
+# 依赖注入
+## 创建可注入的服务类
 
 * @Injectable() 是每个 Angular 服务定义中的基本要素。
     > ng generate service heros/hero
 
-##### 配置注入器
+## 配置注入器
 你可以在三种位置之一设置元数据，以便在应用的不同层级使用提供商来配置注入器：
 *  在服务本身的 @Injectable() 装饰器中。
    
@@ -31,7 +58,7 @@
     })
 ```
 
-##### 注入服务
+## 注入服务
 * 通过制定带有依赖类型的构造函数参数来要求 Angular 在组件的构造函数中注入依赖项。
     
 ```
@@ -90,7 +117,7 @@ constructor(private mySelf: ElementRef)
 
 ```
     
-##### 多级注入器
+## 多级注入器
     1. 注入器冒泡
     一个组件申请获得一个依赖时，Angular 先尝试用该组件自己的注入器来满足它。 如果该组件的注入器没有找到对应的提供商，它就把这个申请转给它父组件的注入器来处理。 如果那个注入器也无法满足这个申请，它就继续转给它在注入器树中的父注入器。 这个申请继续往上冒泡 —— 直到 Angular 找到一个能处理此申请的注入器或者超出了组件树中的祖先位置为止。 如果超出了组件树中的祖先还未找到，Angular 就会抛出一个错误。
     
@@ -117,7 +144,7 @@ constructor(
       @Optional() private loggerService: LoggerService
   ) {  }
 ```
-##### 定义提供商
+## 定义提供商
     1. 依赖注入令牌 Injection Token
     
 ```
@@ -166,7 +193,7 @@ export class HeroOfTheMonthComponent {
   }
 }
 ```
-##### 摇树优化
+## 摇树优化
     摇树优化是指一个编译器选项，意思是把应用中未引用过的代码从最终生成的包中移除。 如果提供商是可摇树优化的，Angular 编译器就会从最终的输出内容中移除应用代码中从未用过的服务。 这会显著减小你的打包体积。
 ##### 前向引用
     在 TypeScript 里面，类声明的顺序是很重要的。如果一个类尚未定义，就不能引用它。这通常不是一个问题，特别是当你遵循一个文件一个类规则的时候。 但是有时候循环引用可能不能避免。当一个类A 引用类 B，同时'B'引用'A'的时候，你就陷入困境了：它们中间的某一个必须要先定义。Angular 的 forwardRef() 函数建立一个间接地引用，Angular 可以随后解析。

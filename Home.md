@@ -55,7 +55,7 @@ constructor(private mySelf: ElementRef)
     > constructor(private dashboard: DashboardComponent)
 
 * 根据父组件的接口查找它
-    ![7019510cc0b8d729e204c3b0d20d4bb0.png](evernotecid://80CF5061-BDDF-41ED-8505-63663674F314/appyinxiangcom/16899002/ENNote/p41?hash=7019510cc0b8d729e204c3b0d20d4bb0)
+    ![](https://www.angular.cn/generated/images/guide/dependency-injection-in-action/alex.png)
     
 ```
     @Component({

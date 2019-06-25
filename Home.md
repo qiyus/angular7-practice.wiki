@@ -47,8 +47,7 @@ constructor(private mySelf: ElementRef)
 * 可选依赖 @Optional()
   >  @Optional 属性装饰器告诉 Angular 当找不到依赖时就返回 null。  
 ```
-  @Optional()
-  constructor(private loggerService: LoggerService)
+  constructor(@Optional() private loggerService: LoggerService)
 ```
   
 

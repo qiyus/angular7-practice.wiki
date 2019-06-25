@@ -2,28 +2,30 @@
 ## 启动过程
 NgModule 用于描述应用的各个部分如何组织在一起。 每个应用有至少一个 Angular 模块，根模块就是你用来启动此应用的模块。 按照惯例，它通常命名为 AppModule。
 
-`/* JavaScript imports */`
-`import { BrowserModule } from '@angular/platform-browser';`
-`import { NgModule } from '@angular/core';`
-`import { FormsModule } from '@angular/forms';`
-`import { HttpClientModule } from '@angular/common/http';`
+```
+/* JavaScript imports */
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
 
-`import { AppComponent } from './app.component';`
+import { AppComponent } from './app.component';
 
-`/* the AppModule class with the @NgModule decorator */`
-`@NgModule({`
-  `declarations: [`
-    `AppComponent`
-  `],`
-  `imports: [`
-    `BrowserModule,`
-    `FormsModule,`
-    `HttpClientModule`
-  `],`
-  `providers: [],`
-  `bootstrap: [AppComponent]`
-`})`
-`export class AppModule { }`
+/* the AppModule class with the @NgModule decorator */
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    FormsModule,
+    HttpClientModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
 
 # 依赖注入
 ## 创建可注入的服务类

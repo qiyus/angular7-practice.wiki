@@ -30,11 +30,15 @@ export class AppModule { }
 
 @NgModule 装饰器表明 AppModule 是一个 NgModule 类。 @NgModule 获取一个元数据对象，它会告诉 Angular 如何编译和启动本应用。
 
-* declarations —— 该模块的 declarations 数组告诉 Angular 哪些组件属于该模块。 declarations 数组只能接受可声明对象。可声明对象包括组件、指令和管道。 一个模块的所有可声明对象都必须放在 declarations 数组中。 可声明对象必须只能属于一个模块，如果同一个类被声明在了多个模块中，编译器就会报错。这些可声明的类在当前模块中是可见的，但是对其它模块中的组件是不可见的 —— 除非把它们从当前模块导出， 并让对方模块导入本模块。
-* imports —— 导入 BrowserModule 以获取浏览器特有的服务，比如 DOM 渲染、无害化处理和位置（location）。
-* providers —— 各种服务提供商。
-* bootstrap —— 根组件，Angular 创建它并插入 index.html 宿主页面。
-Angular CLI 创建的默认应用只有一个组件 AppComponent，所以它会同时出现在 declarations 和 bootstrap 数组中
+* declarations —— 该模块的 declarations 数组告诉 Angular 哪些组件属于该模块。 declarations 数组只能接受可声明对象。可声明对象包括**组件**、**指令**和**管道**。 一个模块的所有可声明对象都必须放在 declarations 数组中。 可声明对象必须只能属于一个模块，如果同一个类被声明在了多个模块中，编译器就会报错。这些可声明的类在当前模块中是可见的，但是对其它模块中的组件是不可见的 —— 除非把它们从当前模块导出， 并让对方模块导入本模块。
+* imports —— 模块的 imports 数组只会出现在 @NgModule 元数据对象中。 它告诉 Angular 该模块想要正常工作，还需要哪些模块。
+* providers —— providers 数组中列出了该应用所需的服务。
+* bootstrap —— 根组件，Angular 创建它并插入 index.html 宿主页面。应用是通过引导根模块 AppModule 来启动的，根模块还引用了 entryComponent。 此外，引导过程还会创建 bootstrap 数组中列出的组件，并把它们逐个插入到浏览器的 DOM 中。
+
+## 常用模块
+| NgModule | 为何使用  |
+| ---- | ---- |
+| BrowserModule | 当你想要在浏览器中运行应用时 |
 
 # 依赖注入
 ## 创建可注入的服务类

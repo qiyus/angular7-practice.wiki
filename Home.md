@@ -37,6 +37,8 @@ HTML 是 Angular 模板的语言。几乎所有的 HTML 语法都是有效的模
     虽然也可以写复杂的模板表达式，不过最好避免那样做。
     属性名或方法调用应该是常态，但偶然使用逻辑取反 ! 也是可以的。 其它情况下，应该把应用程序和业务逻辑限制在组件中，这样它才能更容易开发和测试。
 
+模板表达式应该返回目标属性所需类型的值。 如果目标属性想要个字符串，就返回字符串。 如果目标属性想要个数字，就返回数字。 如果目标属性想要个对象，就返回对象。
+
 ### 模板语句
 
 板语句用来响应由绑定目标（如 HTML 元素、组件或指令）触发的事件。
@@ -66,6 +68,44 @@ attribute 是由 HTML 定义的。property 是由 DOM (Document Object Model) �
    * 有些 HTML attribute 没有对应的 property，如 colspan。
    * 有些 DOM property 没有对应的 attribute，如 textContent。
    * 大量 HTML attribute 看起来映射到了 property…… 但却不像你想的那样！
+
+模板绑定是通过 property 和事件来工作的，而不是 attribute。
+在 Angular 的世界中，attribute 唯一的作用是用来初始化元素和指令的状态。 当进行数据绑定时，只是在与元素和指令的 property 和事件打交道，而 attribute 就完全靠边站了。
+
+### 绑定目标
+#### 属性绑定 ( [属性名] )
+
+最常用的属性绑定是把元素属性设置为组件属性的值:
+
+`<img [src]="heroImageUrl">`
+
+设置指令的属性：
+
+`<div [ngClass]="classes">[ngClass] binding to the classes property</div>`
+
+设置自定义组件的模型属性（这是父子组件之间通讯的重要途径）：
+
+`<app-hero-detail [hero]="currentHero"></app-hero-detail>`
+
+**一次性字符串初始化**
+
+* 当满足下列条件时，应该省略括号：
+* 目标属性接受字符串值。
+* 字符串是个固定值，可以直接合并到模块中。
+* 这个初始值永不改变。
+
+`<app-hero-detail prefix="You are my" [hero]="currentHero"></app-hero-detail>`
+
+### 内容安全
+
+假设下面的恶意内容
+```
+evilTitle = 'Template <script>alert("evil never sleeps")</script>Syntax';
+```
+Angular 数据绑定对危险 HTML 有防备。 在显示它们之前，它对内容先进行消毒。 不管是插值还是属性绑定，都不会允许带有 script 标签的 HTML 泄漏到浏览器中。
+
+### attribute、class 和 style 绑定
+
 
 # NgModules
 

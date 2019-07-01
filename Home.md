@@ -1,3 +1,72 @@
+# 1. 组件与模板
+## 1.2 模板语法
+HTML 是 Angular 模板的语言。几乎所有的 HTML 语法都是有效的模板语法。 但值得注意的例外是 <script> 元素，它被禁用了，以阻止脚本注入攻击的风险。
+
+### 插值表达式 {{...}}
+> 把属性名包裹在双花括号里放进视图模板，如 {{myHero}}。
+> Angular 自动从组件中提取 title 和 myHero 属性的值，并且把这些值插入浏览器中。当这些属性发生变化时，Angular 就会自动刷新显示。
+
+### 模板表达式
+
+表达式的上下文可以包括组件之外的对象。 比如模板输入变量 (let customer)和模板引用变量(#customerInput)。
+```
+<ul>
+  <li *ngFor="let customer of customers">{{customer.name}}</li>
+</ul>
+
+<label>Type something:
+  <input #customerInput>{{customerInput.value}}
+</label>
+```
+模板变量是最优先的，其次是指令的上下文变量，最后是组件的成员。
+
+当使用模板表达式时，请遵循下列指南：
+1. 没有可见的副作用
+
+    模板表达式除了目标属性的值以外，不应该改变应用的任何状态。
+    这条规则是 Angular “单向数据流”策略的基础。 永远不用担心读取组件值可能改变另外的显示值。 在一次单独的渲染过程中，视图应该总是稳定的。
+    最好使用幂等的表达式，因为它没有副作用，并且能提升 Angular 变更检测的性能。
+
+1. 执行迅速
+    
+    Angular 会在每个变更检测周期后执行模板表达式。 变更检测周期会被多种异步活动触发，比如 Promise 解析、HTTP 结果、定时器时间、按键或鼠标移动。
+    表达式应该快速结束，否则用户就会感到拖沓，特别是在较慢的设备上。 当计算代价较高时，应该考虑缓存那些从其它值计算得出的值。
+
+1. 非常简单
+
+    虽然也可以写复杂的模板表达式，不过最好避免那样做。
+    属性名或方法调用应该是常态，但偶然使用逻辑取反 ! 也是可以的。 其它情况下，应该把应用程序和业务逻辑限制在组件中，这样它才能更容易开发和测试。
+
+### 模板语句
+
+板语句用来响应由绑定目标（如 HTML 元素、组件或指令）触发的事件。
+```
+<button (click)="deleteHero()">Delete hero</button>
+```
+语句上下文可以引用模板自身上下文中的属性。 在下面的例子中，就把模板的 $event 对象、模板输入变量 (let hero)和模板引用变量 (#heroForm)传给了组件中的一个事件处理器方法。
+```
+<button (click)="onSave($event)">Save</button>
+<button *ngFor="let hero of heroes" (click)="deleteHero(hero)">{{hero.name}}</button>
+<form #heroForm (ngSubmit)="onSubmit(heroForm)"> ... </form>
+```
+模板上下文中的变量名的优先级高于组件上下文中的变量名。在上面的 deleteHero(hero) 中，hero 是一个模板输入变量，而不是组件中的 hero 属性。
+模板语句不能引用全局命名空间的任何东西。比如不能引用 window 或 document，也不能调用 console.log 或 Math.max。
+
+### HTML attribute 与 DOM property 的对比：
+
+```
+<button [disabled]="isUnchanged">Save</button>
+```
+直觉告诉你，你正在绑定按钮的 disabled attribute。 并把它设置为组件的 isUnchanged 属性的当前值。
+但你的直觉是错的！日常的 HTML 思维模式在误导着你。 实际上，一旦开始数据绑定，就不再跟 HTML attribute 打交道了。 这里不是设置 attribute，而是设置 DOM 元素、组件和指令的 property。
+
+要想理解 Angular 绑定如何工作，重点是搞清 HTML attribute 和 DOM property 之间的区别。
+attribute 是由 HTML 定义的。property 是由 DOM (Document Object Model) 定义的。
+   * 少量 HTML attribute 和 property 之间有着 1:1 的映射，如 id。
+   * 有些 HTML attribute 没有对应的 property，如 colspan。
+   * 有些 DOM property 没有对应的 attribute，如 textContent。
+   * 大量 HTML attribute 看起来映射到了 property…… 但却不像你想的那样！
+
 # NgModules
 
 宏观来讲，NgModule 是组织 Angular 应用的一种方式，它们通过 @NgModule 装饰器中的元数据来实现这一点。 这些元数据可以分成三类：

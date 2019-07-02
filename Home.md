@@ -256,6 +256,41 @@ ngModel 输入属性会设置该元素的值，并通过 ngModelChange 的输出
 <ng-template #thenBlock>Content to render when condition is true.</ng-template>
 <ng-template #elseBlock>Content to render when condition is false.</ng-template>
 ```
+```
+@Component({
+  selector: 'ng-if-then-else',
+  template: `
+    <button (click)="show = !show">{{show ? 'hide' : 'show'}}</button>
+    <button (click)="switchPrimary()">Switch Primary</button>
+    show = {{show}}
+    <br>
+    <div *ngIf="show; then thenBlock; else elseBlock">this is ignored</div>
+    <ng-template #primaryBlock>Primary text to show</ng-template>
+    <ng-template #secondaryBlock>Secondary text to show</ng-template>
+    <ng-template #elseBlock>Alternate text while primary text is hidden</ng-template>`
+})
+export class NgIfThenElse implements OnInit {
+  thenBlock: TemplateRef<any>|null = null;
+  show: boolean = true;
+
+  @ViewChild('primaryBlock', {static: true})
+  primaryBlock: TemplateRef<any>|null = null;
+  @ViewChild('secondaryBlock', {static: true})
+  secondaryBlock: TemplateRef<any>|null = null;
+
+  switchPrimary() {
+    this.thenBlock = this.thenBlock === this.primaryBlock ? this.secondaryBlock : this.primaryBlock;
+  }
+
+  ngOnInit() { this.thenBlock = this.primaryBlock; }
+}
+```
+> 隐藏子树和用 NgIf 排除子树是截然不同的。
+> 当隐藏子树时，它仍然留在 DOM 中。 子树中的组件及其状态仍然保留着。 即使对于不可见属性，Angular 也会继续检查变更。 子树可能占用相当可观的内存和运算资源。
+> 当 NgIf 为 false 时，Angular 从 DOM 中物理地移除了这个元素子树。 它销毁了子树中的组件及其状态，也潜在释放了可观的资源，最终让用户体验到更好的性能。
+> 显示/隐藏的技术对于只有少量子元素的元素是很好用的，但要当心别试图隐藏大型组件树。相比之下，NgIf 则是个更安全的选择。
+
+
 
 # NgModules
 

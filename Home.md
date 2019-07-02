@@ -195,12 +195,66 @@ delete() {
 在元素层面上，既要设置元素属性，又要监听元素事件变化。
 Angular 为此提供一种特殊的双向数据绑定语法：[(x)]。 [(x)] 语法结合了属性绑定的方括号 [x] 和事件绑定的圆括号 (x)。
 ```
-
-## 内置指令
-
-
 <app-sizer [(size)]="fontSizePx"></app-sizer>
 <div [style.font-size.px]="fontSizePx">Resizable Text</div>
+```
+
+## 内置指令
+### 内置属性型指令
+
+属性型指令会监听和修改其它 HTML 元素或组件的行为、元素属性（Attribute）、DOM 属性（Property）。
+* NgClass - 添加或移除一组 CSS 类
+```
+<some-element [ngClass]="'first second'">...</some-element>
+
+<some-element [ngClass]="['first', 'second']">...</some-element>
+
+<some-element [ngClass]="{'first': true, 'second': true, 'third': false}">...</some-element>
+
+<some-element [ngClass]="stringExp|arrayExp|objExp">...</some-element>
+
+<some-element [ngClass]="{'class1 class2 class3' : true}">...</some-element>
+```
+
+* NgStyle - 添加或移除一组 CSS 样式
+
+```
+<some-element [ngStyle]="{'font-style': styleExp}">...</some-element>
+
+<some-element [ngStyle]="{'max-width.px': widthExp}">...</some-element>
+
+<some-element [ngStyle]="objExp">...</some-element>
+```
+
+* NgModel - 双向绑定到 HTML 表单元素
+当开发数据输入表单时，你通常都要既显示数据属性又根据用户的更改去修改那个属性。
+使用 NgModel 指令进行双向数据绑定可以简化这种工作。例子如下：
+```
+<input
+  [ngModel]="currentHero.name"
+  (ngModelChange)="currentHero.name=$event">
+```
+ngModel 输入属性会设置该元素的值，并通过 ngModelChange 的输出属性来监听元素值的变化。
+> 在使用 ngModel 指令进行双向数据绑定之前，你必须导入 FormsModule 并把它添加到 NgModule 的 imports 列表中。
+
+### 内置结构型指令
+
+结构型指令的职责是 HTML 布局。 它们塑造或重塑 DOM 的结构，这通常是通过添加、移除和操纵它们所附加到的宿主元素来实现的。
+
+* NgIf - 根据条件把一个元素添加到 DOM 中或从 DOM 移除
+```
+<div *ngIf="condition">Content to render when condition is true.</div>
+```
+
+```
+<div *ngIf="condition; else elseBlock">Content to render when condition is true.</div>
+<ng-template #elseBlock>Content to render when condition is false.</ng-template>
+```
+
+```
+<div *ngIf="condition; then thenBlock else elseBlock"></div>
+<ng-template #thenBlock>Content to render when condition is true.</ng-template>
+<ng-template #elseBlock>Content to render when condition is false.</ng-template>
 ```
 
 # NgModules

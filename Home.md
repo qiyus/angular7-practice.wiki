@@ -87,7 +87,7 @@ attribute 是由 HTML 定义的。property 是由 DOM (Document Object Model) �
 
 `<app-hero-detail [hero]="currentHero"></app-hero-detail>`
 
-**一次性字符串初始化**
+一次性字符串初始化:
 
 * 当满足下列条件时，应该省略括号：
 * 目标属性接受字符串值。
@@ -96,7 +96,7 @@ attribute 是由 HTML 定义的。property 是由 DOM (Document Object Model) �
 
 `<app-hero-detail prefix="You are my" [hero]="currentHero"></app-hero-detail>`
 
-### 内容安全
+内容安全
 
 假设下面的恶意内容
 ```
@@ -106,6 +106,102 @@ Angular 数据绑定对危险 HTML 有防备。 在显示它们之前，它对�
 
 ### attribute、class 和 style 绑定
 
+* 可以通过attribute 绑定来直接设置 attribute 的值。
+
+<td> 元素没有 colspan 属性。 但是插值和属性绑定只能设置属性，不能设置 attribute。
+你需要 attribute 绑定来创建和绑定到这样的 attribute。
+attribute 绑定的语法与属性绑定类似。 但方括号中的部分不是元素的属性名，而是由attr前缀，一个点 (.) 和 attribute 的名字组成。 可以通过值为字符串的表达式来设置 attribute 的值。
+
+这里把 [attr.colspan] 绑定到一个计算值：
+```
+<tr><td>Five</td><td>Six</td></tr>
+```
+
+* CSS 类绑定
+
+借助 CSS 类绑定，可以从元素的 class attribute 上添加和移除 CSS 类名。
+CSS 类绑定绑定的语法与属性绑定类似。 但方括号中的部分不是元素的属性名，而是由class前缀，一个点 (.)和 CSS 类的名字组成， 其中后两部分是可选的。形如：[class.class-name]。
+ 当模板表达式的求值结果是真值时，Angular 会添加这个类，反之则移除它。
+```
+<div [class.special]="isSpecial">The class binding is special</div>
+```
+
+* 样式绑定
+
+样式绑定的语法与属性绑定类似。 但方括号中的部分不是元素的属性名，而由style前缀，一个点 (.)和 CSS 样式的属性名组成。 形如：[style.style-property]。
+```
+<button [style.color]="isSpecial ? 'red': 'green'">Red</button>
+<button [style.background-color]="canSave ? 'cyan': 'grey'" >Save</button>
+```
+有些样式绑定中的样式带有单位。在这里，以根据条件用 “em” 和 “%” 来设置字体大小的单位。
+```
+<button [style.font-size.em]="isSpecial ? 3 : 1" >Big</button>
+<button [style.font-size.%]="!isSpecial ? 150 : 50" >Small</button>
+```
+
+> 注意，样式属性命名方法可以用中线命名法，像上面的一样 也可以用驼峰式命名法，如 fontSize。
+
+### 事件绑定
+
+事件绑定允许你侦听某些事件，比如按键、鼠标移动、点击和触屏。
+
+元素的事件：
+```
+<button (click)="onSave()">Save</button>
+```
+
+组件的事件：
+```
+<app-hero-detail (deleteRequest)="deleteHero()"></app-hero-detail>
+```
+
+指令的事件：
+```
+<div (myClick)="clicked=$event" clickable>click me</div>
+```
+
+**$event 和事件处理语句**
+
+在事件绑定中，Angular 会为目标事件设置事件处理器。
+当事件发生时，这个处理器会执行模板语句。 典型的模板语句通常涉及到响应事件执行动作的接收器，例如从 HTML 控件中取得值，并存入模型。
+绑定会通过名叫 $event 的事件对象传递关于此事件的信息（包括数据值）。
+事件对象的形态取决于目标事件。如果目标事件是原生 DOM 元素事件， $event 就是 DOM 事件对象，它有像 target 和 target.value 这样的属性。
+```
+<input [value]="currentItem.name"
+       (input)="currentItem.name=$event.target.value" >
+```
+
+**使用 EventEmitter 实现自定义事件**
+
+```
+// This component makes a request but it can't actually delete a hero.
+@Output() deleteRequest = new EventEmitter<Item>();
+
+delete() {
+  this.deleteRequest.emit(this.item);
+  this.displayNone = this.displayNone ? '' : 'none';
+  this.lineThrough = this.lineThrough ? '' : 'line-through';
+}
+```
+
+宿主的父组件，它绑定了 HeroDetailComponent 的 deleteRequest 事件。
+```
+<app-item-detail (deleteRequest)="deleteItem($event)" [item]="currentItem"></app-item-detail>
+```
+
+### 双向数据绑定
+
+你经常需要显示数据属性，并在用户作出更改时更新该属性。
+在元素层面上，既要设置元素属性，又要监听元素事件变化。
+Angular 为此提供一种特殊的双向数据绑定语法：[(x)]。 [(x)] 语法结合了属性绑定的方括号 [x] 和事件绑定的圆括号 (x)。
+```
+
+## 内置指令
+
+
+<app-sizer [(size)]="fontSizePx"></app-sizer>
+<div [style.font-size.px]="fontSizePx">Resizable Text</div>
+```
 
 # NgModules
 
